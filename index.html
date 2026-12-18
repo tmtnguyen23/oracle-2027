@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 2027 Oracle — Your Cosmic Forecast</title>
+<meta name="description" content="A whimsical fortune-telling oracle for the year 2027. Pure entertainment.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="starfield" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<main class="shell">
+
+  <header class="hero">
+    <p class="eyebrow">Est. 2027 &nbsp;·&nbsp; Uncertified &amp; Unbothered</p>
+    <h1>The <span class="gradient-text">2027</span> Oracle</h1>
+    <p class="sub">Enter your details. Receive absurd cosmic guidance. Blame the stars.</p>
+  </header>
+
+  <!-- ============ FORM ============ -->
+  <section class="panel" id="formPanel">
+    <form id="oracleForm" novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" placeholder="Ada Lovelace" autocomplete="off" required>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="dob">Birthday <span class="hint">(optional)</span></label>
+          <input id="dob" name="dob" type="date">
+        </div>
+        <div class="field">
+          <label for="topic">Ask about</label>
+          <select id="topic" name="topic">
+            <option value="everything">Everything, forever</option>
+            <option value="career">Career</option>
+            <option value="love">Love</option>
+            <option value="money">Money</option>
+            <option value="chaos">Chaos</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="question">A burning question <span class="hint">(optional)</span></label>
+        <textarea id="question" name="question" rows="2" placeholder="Will my houseplant survive a holiday weekend?"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">🔮 Reveal my fate</button>
+        <button type="button" class="btn btn-ghost" id="surpriseBtn">🎲 Surprise me</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="result" id="result" hidden>
+    <p class="greeting" id="greeting"></p>
+
+    <div class="reveal-grid">
+
+      <div class="card-wrap">
+        <div class="card" id="oracleCard" role="button" tabindex="0" aria-label="Flip your oracle card">
+          <div class="card-face card-back">
+            <span class="back-glyph">✦</span>
+            <span class="back-label">Tap to reveal</span>
+          </div>
+          <div class="card-face card-front">
+            <span class="card-emoji" id="cardEmoji">✨</span>
+            <h2 class="card-name" id="cardName">—</h2>
+            <p class="card-tagline" id="cardTagline"></p>
+            <span class="card-foot">Your 2027 archetype</span>
+          </div>
+        </div>
+        <p class="card-hint" id="cardHint">Click the card ✦</p>
+      </div>
+
+      <div class="reading">
+        <div class="panel">
+          <h3 class="panel-title">The Reading</h3>
+          <p class="prose" id="readingText"></p>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Cosmic Forecasts</h3>
+          <ul class="bars" id="bars"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 class="panel-title">Your 2027 Kit</h3>
+      <div class="kit" id="kit"></div>
+    </div>
+
+    <div class="panel">
+      <h3 class="panel-title">Month by Month in 2027</h3>
+      <div class="months" id="months"></div>
+    </div>
+
+    <div class="sharebar">
+      <button class="btn btn-ghost" id="copyLink">🔗 Copy link</button>
+      <button class="btn btn-ghost" id="copyText">📋 Copy reading</button>
+      <button class="btn btn-ghost" id="shareBtn" hidden>📤 Share</button>
+      <button class="btn btn-primary" id="againBtn">↺ Another fate</button>
+    </div>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <footer class="foot">
+    <p><strong>For entertainment only.</strong> This is a randomized joke generator with a nice coat of paint.
+    Do not make medical, legal, financial, or romantic decisions based on it. Especially not the romantic ones.</p>
+  </footer>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
